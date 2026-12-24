@@ -1,0 +1,16 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #fff8fc;
+    color: #554d62;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    color: #d98bb5;
+}

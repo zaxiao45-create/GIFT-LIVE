@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GIFT LIVE</string>
+    <string name="title_activity_main">GIFT LIVE</string>
+    <string name="package_name">com.ren.giftlive</string>
+    <string name="custom_url_scheme">com.ren.giftlive</string>
+</resources>
