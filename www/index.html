@@ -1,121 +1,669 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#241b35">
-<title>GIFT LIVE</title>
+<title>GIFT LIVE - Streamer Simulator</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    font-family: sans-serif;
-    background: #241b35;
-    color: white;
+  font-family: Arial, sans-serif;
+  background: #fff8f7;
+  color: #51444b;
+  overflow: hidden;
 }
 
-.loading {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 5vh 8vw;
-    background:
-        linear-gradient(
-            to top,
-            rgba(20, 12, 35, .92),
-            rgba(20, 12, 35, .05) 75%
-        ),
-        url("assets/images/gift-live-loading.webp")
-        center center / cover no-repeat;
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
 }
 
-.logo {
-    font-size: clamp(28px, 5vw, 55px);
-    font-weight: 900;
-    letter-spacing: 4px;
-    color: #ffd6e7;
-    text-shadow: 0 3px 15px #5b315d;
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(to top, rgba(35,20,40,.65), rgba(35,20,40,.12)),
+    url("assets/images/gift-live-loading.webp") center/cover;
+  color: white;
+  transition: opacity .6s;
 }
 
-.subtitle {
-    margin-top: 8px;
-    font-size: clamp(12px, 2vw, 18px);
-    color: #fff8ed;
+.load-logo {
+  font-size: clamp(28px, 5vw, 55px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ffd6e7;
 }
 
-.progress {
-    width: min(480px, 75vw);
-    height: 12px;
-    margin-top: 25px;
-    border-radius: 20px;
-    background: rgba(255,255,255,.3);
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.5);
+.load-sub {
+  margin-top: 10px;
+  font-size: 15px;
 }
 
-.bar {
-    width: 0%;
-    height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #ffd6e7, #dccfff, #d5ecff);
-    transition: width .2s;
+.load-track {
+  width: min(55vw, 550px);
+  height: 12px;
+  margin-top: 30px;
+  background: #ffffff66;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-.percent {
-    margin-top: 10px;
-    font-size: 14px;
-    color: white;
+#load-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#ffd6e7,#dcecff);
+  transition: width .15s;
 }
 
-.footer {
-    margin-top: 15px;
-    font-size: 11px;
-    opacity: .8;
+#load-number {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* HOME */
+
+#app {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 66px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 3vw;
+  background: white;
+  border-bottom: 1px solid #f3e4e9;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  color: #ed91b6;
+  white-space: nowrap;
+}
+
+.search {
+  flex: 1;
+  max-width: 400px;
+  padding: 11px 16px;
+  border-radius: 20px;
+  border: 1px solid #f0dce5;
+  background: #fff8fa;
+  outline: none;
+}
+
+.wallet {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.wallet-item {
+  background: #fff2f6;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.wallet-item.diamond {
+  background: #eff7ff;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 175px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid #f3e4e9;
+  padding: 20px 12px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 12px;
+  margin-bottom: 7px;
+  background: transparent;
+  color: #85747d;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.nav-btn.active {
+  background: #ffe8f0;
+  color: #d86d9c;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 22px 3vw;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.welcome h1 {
+  font-size: clamp(20px, 2.5vw, 29px);
+  color: #57434d;
+}
+
+.welcome p {
+  color: #a28d97;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.live-label {
+  background: #ffebef;
+  color: #e66c83;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+
+.section-title h2 {
+  font-size: 17px;
+}
+
+.section-title span {
+  font-size: 12px;
+  color: #d77da2;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stream-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #f3e5eb;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #d9b8c51c;
+}
+
+.stream-cover {
+  height: clamp(100px, 18vh, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: clamp(45px, 6vw, 75px);
+}
+
+.cover-one {
+  background: linear-gradient(135deg,#ffd8e8,#f9b5cb);
+}
+
+.cover-two {
+  background: linear-gradient(135deg,#dceaff,#a9c9f8);
+}
+
+.cover-three {
+  background: linear-gradient(135deg,#fff0cc,#f7d5a1);
+}
+
+.live-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff6680;
+  color: white;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.viewer-tag {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  background: #0008;
+  color: white;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.stream-info {
+  padding: 11px;
+}
+
+.stream-info h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.stream-info p {
+  color: #a28d97;
+  font-size: 11px;
+}
+
+.stream-info button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 9px;
+  background: #ffe8f0;
+  color: #d86d9c;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.stream-info button.followed {
+  background: #e8f4ff;
+  color: #6595c5;
+}
+
+.lower {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 15px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #f3e5eb;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.ranking-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f6edf0;
+  font-size: 12px;
+}
+
+.rank-number {
+  font-weight: bold;
+  color: #e68bad;
+}
+
+.rank-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffe7ef;
+  font-size: 18px;
+}
+
+.rank-name {
+  flex: 1;
+  font-weight: bold;
+}
+
+.rank-viewers {
+  color: #9c8791;
+}
+
+.page-heading {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.empty {
+  padding: 35px;
+  text-align: center;
+  color: #a28d97;
+  background: white;
+  border-radius: 15px;
+}
+
+@media (max-width: 650px) {
+  .sidebar { width: 125px; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .brand { font-size: 17px; }
+  .wallet { gap: 5px; }
+  .wallet-item { padding: 8px; font-size: 10px; }
+  .featured { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lower { grid-template-columns: 1fr; }
+  .content { padding: 15px; }
 }
 </style>
 </head>
 
 <body>
-<div class="loading">
-    <div class="logo">♡ GIFT LIVE</div>
-    <div class="subtitle">Your Virtual Streaming World</div>
 
-    <div class="progress">
-        <div class="bar" id="bar"></div>
+<div id="loading">
+  <div class="load-logo">GIFT LIVE</div>
+  <div class="load-sub">Your Virtual Streaming World</div>
+  <div class="load-track">
+    <div id="load-bar"></div>
+  </div>
+  <div id="load-number">0%</div>
+</div>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">♡ GIFT LIVE</div>
+    <input class="search" id="search" placeholder="Cari VTuber favorit...">
+    <div class="wallet">
+      <div class="wallet-item">🪙 <span id="coins">1,000</span></div>
+      <div class="wallet-item diamond">💎 <span id="diamonds">50</span></div>
     </div>
+  </header>
 
-    <div class="percent" id="percent">0%</div>
-    <div class="footer">Preparing your world...</div>
+  <div class="main">
+
+    <aside class="sidebar">
+      <button class="nav-btn active" data-page="Discover">🏠 Discover</button>
+      <button class="nav-btn" data-page="Following">💗 Following</button>
+      <button class="nav-btn" data-page="Ranking">🏆 Ranking</button>
+      <button class="nav-btn" data-page="Profile">👤 Profile</button>
+    </aside>
+
+    <main class="content" id="content"></main>
+
+  </div>
 </div>
 
 <script>
+const streamers = [
+  {
+    name: "Hoshino Yuki",
+    genre: "Gaming • Just Chatting",
+    emoji: "🐱",
+    viewers: 2840,
+    cover: "cover-one"
+  },
+  {
+    name: "Mizuki Hana",
+    genre: "Music • Singing",
+    emoji: "🌸",
+    viewers: 1950,
+    cover: "cover-two"
+  },
+  {
+    name: "Luna Celestia",
+    genre: "ASMR • Relaxing",
+    emoji: "🌙",
+    viewers: 1320,
+    cover: "cover-three"
+  },
+  {
+    name: "Akari Neko",
+    genre: "Gaming • Horror",
+    emoji: "🐈",
+    viewers: 980,
+    cover: "cover-two"
+  },
+  {
+    name: "Momo Sakura",
+    genre: "Drawing • Art",
+    emoji: "🍑",
+    viewers: 750,
+    cover: "cover-one"
+  }
+];
+
+let following = [];
+let currentPage = "Discover";
+
+const content = document.getElementById("content");
+
+function formatNumber(number) {
+  return number.toLocaleString("id-ID");
+}
+
+function card(streamer, index) {
+  const isFollowing = following.includes(streamer.name);
+
+  return `
+    <article class="stream-card">
+      <div class="stream-cover ${streamer.cover}">
+        <span>${streamer.emoji}</span>
+        <span class="live-tag">● LIVE</span>
+        <span class="viewer-tag">👁 ${formatNumber(streamer.viewers)}</span>
+      </div>
+      <div class="stream-info">
+        <h3>${streamer.name}</h3>
+        <p>${streamer.genre}</p>
+        <button onclick="openStream(${index})">Tonton Live</button>
+        <button class="${isFollowing ? 'followed' : ''}"
+          onclick="toggleFollow('${streamer.name}')">
+          ${isFollowing ? '✓ Following' : '+ Follow'}
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderDiscover() {
+  content.innerHTML = `
+    <div class="welcome">
+      <div>
+        <h1>Selamat datang di GIFT LIVE! ♡</h1>
+        <p>Temukan streamer favoritmu hari ini.</p>
+      </div>
+      <div class="live-label">● ${streamers.length} STREAMERS LIVE</div>
+    </div>
+
+    <div class="section-title">
+      <h2>🔥 Recommended VTubers</h2>
+      <span>For you →</span>
+    </div>
+
+    <div class="featured" id="featured">
+      ${streamers.slice(0,3).map(card).join("")}
+    </div>
+
+    <div class="lower">
+      <section>
+        <div class="section-title">
+          <h2>📡 Live Now</h2>
+          <span>View all →</span>
+        </div>
+        <div class="featured">
+          ${streamers.slice(3).map(card).join("")}
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>🏆 Trending VTubers</h2>
+        </div>
+        <div class="panel">
+          ${streamers.slice(0,3).map((s,i) => `
+            <div class="ranking-row">
+              <span class="rank-number">#${i+1}</span>
+              <span class="rank-avatar">${s.emoji}</span>
+              <span class="rank-name">${s.name}</span>
+              <span class="rank-viewers">${formatNumber(s.viewers)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderFollowing() {
+  const list = streamers.filter(s => following.includes(s.name));
+
+  content.innerHTML = `
+    <h1 class="page-heading">💗 Following</h1>
+    ${
+      list.length
+      ? `<div class="featured">${list.map(s => card(s,streamers.indexOf(s))).join("")}</div>`
+      : `<div class="empty">Kamu belum mengikuti VTuber mana pun.<br><br>Yuk, temukan streamer favoritmu!</div>`
+    }
+  `;
+}
+
+function renderRanking() {
+  content.innerHTML = `
+    <h1 class="page-heading">🏆 VTuber Ranking</h1>
+    <div class="panel">
+      ${[...streamers].sort((a,b) => b.viewers-a.viewers).map((s,i) => `
+        <div class="ranking-row">
+          <span class="rank-number">#${i+1}</span>
+          <span class="rank-avatar">${s.emoji}</span>
+          <span class="rank-name">${s.name}</span>
+          <span class="rank-viewers">👁 ${formatNumber(s.viewers)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderProfile() {
+  content.innerHTML = `
+    <h1 class="page-heading">👤 My Profile</h1>
+    <div class="panel">
+      <div style="font-size:55px">🐰</div>
+      <h2>Guest Streamer</h2>
+      <p style="color:#a28d97;margin-top:8px">Member GIFT LIVE</p>
+      <br>
+      <p>Following: ${following.length} VTubers</p>
+      <p style="margin-top:8px">Coin: ${formatNumber(1000)}</p>
+      <p style="margin-top:8px">Diamond: 50</p>
+    </div>
+  `;
+}
+
+function navigate(page) {
+  currentPage = page;
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  if (page === "Discover") renderDiscover();
+  if (page === "Following") renderFollowing();
+  if (page === "Ranking") renderRanking();
+  if (page === "Profile") renderProfile();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => navigate(btn.dataset.page));
+});
+
+function toggleFollow(name) {
+  if (following.includes(name)) {
+    following = following.filter(n => n !== name);
+  } else {
+    following.push(name);
+  }
+  navigate(currentPage);
+}
+
+function openStream(index) {
+  const s = streamers[index];
+  content.innerHTML = `
+    <h1 class="page-heading">🔴 LIVE ROOM</h1>
+    <div class="panel" style="text-align:center;padding:30px">
+      <div style="font-size:90px">${s.emoji}</div>
+      <h2>${s.name}</h2>
+      <p style="margin:10px;color:#a28d97">${s.genre}</p>
+      <div style="background:#fff0f5;padding:35px;margin:20px 0;border-radius:15px">
+        <h2>Welcome to the stream!</h2>
+        <p style="margin-top:10px">👁 ${formatNumber(s.viewers)} viewers</p>
+        <p style="margin-top:15px">Live chat will be available soon ♡</p>
+      </div>
+      <button onclick="navigate('Discover')"
+        style="background:#ffe8f0;color:#d86d9c;padding:12px 25px;border-radius:10px">
+        ← Back to Discover
+      </button>
+    </div>
+  `;
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  const results = streamers.filter(s =>
+    s.name.toLowerCase().includes(query) ||
+    s.genre.toLowerCase().includes(query)
+  );
+
+  content.innerHTML = `
+    <h1 class="page-heading">🔎 Search Results</h1>
+    ${
+      results.length
+      ? `<div class="featured">${results.map(s => card(s,streamers.indexOf(s))).join("")}</div>`
+      : `<div class="empty">VTuber tidak ditemukan.</div>`
+    }
+  `;
+});
+
+renderDiscover();
+
+/* LOADING */
 let progress = 0;
 
-const bar = document.getElementById("bar");
-const percent = document.getElementById("percent");
+const loadingTimer = setInterval(() => {
+  progress += Math.floor(Math.random() * 5) + 1;
 
-const loading = setInterval(() => {
-    progress += Math.floor(Math.random() * 4) + 1;
+  if (progress >= 100) {
+    progress = 100;
+    clearInterval(loadingTimer);
 
-    if (progress >= 100) {
-        progress = 100;
-        clearInterval(loading);
-    }
+    setTimeout(() => {
+      document.getElementById("loading").style.opacity = "0";
 
-    bar.style.width = progress + "%";
-    percent.textContent = progress + "%";
-}, 100);
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("app").style.display = "flex";
+      }, 600);
+
+    }, 300);
+  }
+
+  document.getElementById("load-bar").style.width = progress + "%";
+  document.getElementById("load-number").textContent = progress + "%";
+}, 70);
 </script>
+
 </body>
 </html>
+
